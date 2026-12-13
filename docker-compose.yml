@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:17
+    environment: {POSTGRES_DB: leak, POSTGRES_USER: leak, POSTGRES_PASSWORD: localdev}
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -h localhost -U leak"], interval: 3s, retries: 20}
+  ml:
+    build: ./ml
+  backend:
+    build: ./backend
+    environment: {DB_URL: "jdbc:postgresql://db:5432/leak", ML_URL: "http://ml:8000"}
+    depends_on: {db: {condition: service_healthy}, ml: {condition: service_started}}
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:3000:80"]
+    depends_on: [backend]

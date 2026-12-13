@@ -1,2 +1,13 @@
-# AI-Based-Zone-Wise-Underwater-Pipeline-Leakage-Prediction-System
-This project uses AI to detect likely leaks in an underwater pipeline, zone by zone. It analyses pressure, flow and sound data (simulated) and shows each zone as Normal, Warning or Leak on a live dashboard.
+# AI-Based Zone-Wise Underwater Pipeline Leakage Prediction (software)
+Flow: simulator -> React/Nginx -> Spring Boot -> FastAPI model -> PostgreSQL -> dashboard
+
+## Run
+1. Install Docker and Python 3.
+2. `docker compose up --build`
+3. In another terminal: `python simulator.py`
+4. Open http://localhost:3000 (password: admin123)
+
+## Limits
+- The model is trained on synthetic data, so its accuracy says nothing about real pipelines.
+- It detects a likely current leak from one reading; forecasting future leaks needs time-series data.
+- Demo passwords only. Change them and use HTTPS before any real deployment.
